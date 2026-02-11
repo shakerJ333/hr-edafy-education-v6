@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بوابة القصر وفقوع الذكية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;500;700;800;900&family=Almarai:wght@300;400;700;800&family=Vazirmatn:wght@100;400;700;900&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --app-font: 'Tajawal', sans-serif;
+      }
+      body {
+        font-family: var(--app-font);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      
+      /* توحيد أشرطة التمرير في التطبيق، الجداول، والمساعد الذكي */
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: #6366f1 #e2e8f0;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #e2e8f0;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #6366f1;
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #4f46e5;
+      }
+
+      /* دعم الوضع الليلي لأشرطة التمرير */
+      .dark * {
+        scrollbar-color: #4f46e5 #1e293b;
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: #1e293b;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #4f46e5;
+        border: 2px solid #1e293b;
+      }
+
+      .gpu-accelerated {
+        transform: translateZ(0);
+        backface-visibility: hidden;
+      }
+      
+      @keyframes zoom-in-magnifier {
+        from { transform: translateX(50%) scale(0.5); opacity: 0; }
+        to { transform: translateX(50%) scale(1); opacity: 1; }
+      }
+      
+      .animate-zoom-fast {
+        animation: zoom-in-magnifier 200ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+      
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "xlsx": "https://esm.sh/xlsx@^0.18.5"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-[#f1f5f9] text-slate-900 overflow-x-hidden selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
